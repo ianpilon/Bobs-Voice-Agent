@@ -839,6 +839,7 @@
   let config = null;
   let pollTimer = null;
   let collectedTranscript = [];
+  let callEnded = false;
 
   // --- Quest data (mirrors quest-descriptions.js) ---
   const QUEST_DATA = {
@@ -1023,6 +1024,7 @@
   function setupVapiEvents() {
     vapiInstance.on('call-start', function() {
       collectedTranscript = [];
+      callEnded = false;
       lastTranscriptRole = null;
       lastTranscriptBubble = null;
 
@@ -1050,6 +1052,7 @@
     });
 
     vapiInstance.on('call-end', function() {
+      callEnded = true;
       setStatus('processing', 'Analyzing your conversation...');
       endBtn.style.display = 'none';
       emailInput.disabled = true;
@@ -1080,6 +1083,8 @@
 
     vapiInstance.on('error', function(err) {
       console.error('Vapi error:', err);
+      // Ignore errors that fire after the call already ended successfully
+      if (callEnded) return;
       showError('An error occurred during the call. Please try again.');
       setStatus('error', 'Call error');
       startBtn.style.display = 'inline-flex';
