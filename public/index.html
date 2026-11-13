@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Job Moves — Discover What's Driving Your Next Career Move</title>
+  <title>ClawVoice — Describe It. We'll Build It.</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -11,22 +11,22 @@
     *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 
     :root {
-      --navy: #1B2A4A;
-      --navy-dark: #142038;
-      --navy-light: #2C4470;
-      --navy-bg: #EDF0F7;
-      --accent: #E8733A;
-      --accent-dark: #D4622E;
-      --accent-light: #F09A6A;
-      --accent-bg: #FDF0E8;
+      --navy: #2D3436;
+      --navy-dark: #1E2425;
+      --navy-light: #4A5568;
+      --navy-bg: #EDE8F5;
+      --accent: #6C5CE7;
+      --accent-dark: #5A4BD1;
+      --accent-light: #A29BFE;
+      --accent-bg: #F0EDFD;
       --green: #00B894;
       --green-dark: #00A381;
       --green-bg: #E8FDF5;
       --red: #FF6B6B;
       --red-dark: #EE5A5A;
       --orange: #FDCB6E;
-      --dark: #1B2A4A;
-      --text: #2D3A50;
+      --dark: #2D3436;
+      --text: #2D3436;
       --text-secondary: #5A6A80;
       --text-muted: #8A96A8;
       --border: #DDE2EC;
@@ -34,9 +34,9 @@
       --card: #FFFFFF;
       --radius: 20px;
       --radius-sm: 12px;
-      --shadow: 0 4px 24px rgba(27, 42, 74, 0.06);
-      --shadow-lg: 0 8px 40px rgba(27, 42, 74, 0.12);
-      --shadow-accent: 0 4px 20px rgba(232, 115, 58, 0.3);
+      --shadow: 0 4px 24px rgba(45, 52, 54, 0.06);
+      --shadow-lg: 0 8px 40px rgba(45, 52, 54, 0.12);
+      --shadow-accent: 0 4px 20px rgba(108, 92, 231, 0.3);
     }
 
     body {
@@ -208,7 +208,7 @@
     .btn-primary:hover {
       background: var(--accent-dark);
       transform: translateY(-1px);
-      box-shadow: 0 6px 24px rgba(232, 115, 58, 0.4);
+      box-shadow: 0 6px 24px rgba(108, 92, 231, 0.4);
     }
     .btn-primary:active { transform: translateY(0); }
     .btn-primary:disabled {
@@ -377,6 +377,29 @@
       font-size: 14px;
     }
 
+    /* Progress bar */
+    .progress-wrap {
+      background: rgba(0, 184, 148, 0.15);
+      border-radius: 100px;
+      height: 10px;
+      overflow: hidden;
+      margin: 0 auto;
+      max-width: 360px;
+    }
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      border-radius: 100px;
+      background: linear-gradient(90deg, var(--green) 0%, #00D2A0 100%);
+      transition: width 0.5s ease;
+    }
+    .progress-pct {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--green-dark);
+      margin-top: 8px;
+    }
+
     /* Error message */
     .error-msg {
       display: none;
@@ -478,12 +501,6 @@
       text-align: right;
     }
 
-    /* === Expanded container for results === */
-    .container.results-expanded {
-      max-width: 960px;
-      transition: max-width 0.4s ease;
-    }
-
     /* === Inline Results Section === */
     #results-inline {
       display: none;
@@ -506,171 +523,20 @@
       font-size: 15px;
     }
 
-    /* Quest Grid */
-    .quest-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 16px;
-      margin-bottom: 32px;
-    }
-    .quest-column {
-      background: white;
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--border);
-      overflow: hidden;
-      box-shadow: var(--shadow);
-      transition: transform 0.2s;
-    }
-    .quest-column:hover {
-      transform: translateY(-2px);
-    }
-    .quest-color-bar {
-      height: 5px;
-      width: 100%;
-    }
-    .quest-column-body {
-      padding: 20px 16px;
-    }
-    .quest-column h3 {
-      font-size: 15px;
-      font-weight: 700;
-      color: var(--dark);
-      margin-bottom: 4px;
-    }
-    .quest-score {
-      font-size: 36px;
-      font-weight: 800;
-      margin: 8px 0;
-      letter-spacing: -0.02em;
-    }
-    .quest-tagline {
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--text-secondary);
-      margin-bottom: 6px;
-    }
-    .quest-description {
-      font-size: 12px;
-      color: var(--text-muted);
-      line-height: 1.6;
-    }
-    .quest-column.primary {
-      background: #4A1520;
-      border-color: #4A1520;
-      box-shadow: 0 8px 32px rgba(74, 21, 32, 0.3);
-    }
-    .quest-column.primary .quest-column-body h3,
-    .quest-column.primary .quest-score,
-    .quest-column.primary .quest-tagline {
-      color: white;
-    }
-    .quest-column.primary .quest-description {
-      color: rgba(255,255,255,0.7);
-    }
-    .quest-primary-badge {
-      display: inline-block;
-      background: rgba(255,255,255,0.2);
-      color: white;
-      font-size: 10px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      padding: 3px 10px;
-      border-radius: 100px;
-      margin-bottom: 4px;
-    }
-
-    /* Factors Section */
-    .factors-section {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 20px;
-      margin-bottom: 32px;
-    }
-    .factor-group {
+    /* Results card */
+    .results-card {
       background: white;
       border-radius: var(--radius-sm);
       border: 1px solid var(--border);
       box-shadow: var(--shadow);
-      padding: 24px;
-    }
-    .factor-group h3 {
-      font-size: 16px;
-      font-weight: 700;
-      color: var(--dark);
-      margin-bottom: 16px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-    .factor-group h3 .factor-icon {
-      font-size: 18px;
-    }
-    .factor-item {
-      padding: 10px 0;
-      border-bottom: 1px solid var(--border);
-    }
-    .factor-item:last-child {
-      border-bottom: none;
-    }
-    .factor-item-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 4px;
-    }
-    .factor-name {
-      font-size: 14px;
-      font-weight: 600;
-      color: var(--text);
-    }
-    .factor-dots {
-      font-size: 14px;
-      letter-spacing: 2px;
-      flex-shrink: 0;
-    }
-    .factor-quest-tag {
-      font-size: 11px;
-      font-weight: 600;
-      padding: 2px 8px;
-      border-radius: 100px;
-      background: var(--navy-bg);
-      color: var(--navy);
-    }
-    .factor-quote {
-      font-size: 13px;
-      color: var(--text-muted);
-      font-style: italic;
-      line-height: 1.5;
-      margin-top: 4px;
-    }
-
-    /* Narrative Section */
-    .narrative-section {
-      background: white;
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--border);
-      box-shadow: var(--shadow);
-      padding: 28px;
-      margin-bottom: 28px;
-    }
-    .narrative-section h3 {
-      font-size: 16px;
-      font-weight: 700;
-      color: var(--dark);
-      margin-bottom: 12px;
-    }
-    .narrative-section p {
-      font-size: 15px;
-      color: var(--text-secondary);
-      line-height: 1.8;
-    }
-
-    /* Download button area */
-    .results-actions {
+      padding: 32px;
       text-align: center;
-      margin-top: 24px;
+    }
+    .results-card-buttons {
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+      flex-wrap: wrap;
     }
 
     /* Animations */
@@ -685,20 +551,7 @@
       }
     }
 
-    /* Print styles */
-    @media print {
-      .bg-glow, .hero, #web-card, .divider, #phone-card, .footer, .results-actions { display: none !important; }
-      #results-inline { display: block !important; margin-top: 0; animation: none; }
-      .container { max-width: 100%; padding: 0; }
-      .quest-column { break-inside: avoid; }
-      .factor-group { break-inside: avoid; }
-      body { background: white; }
-    }
-
     /* Responsive */
-    @media (max-width: 900px) {
-      .quest-grid { grid-template-columns: repeat(2, 1fr); }
-    }
     @media (max-width: 600px) {
       .container { padding: 32px 16px 48px; }
       .hero h1 { font-size: 36px; }
@@ -708,9 +561,9 @@
       .input-group .btn { width: 100%; }
       .steps { flex-direction: column; gap: 12px; }
       .phone-display { font-size: 26px; }
-      .quest-grid { grid-template-columns: 1fr; }
-      .factors-section { grid-template-columns: 1fr; }
       .results-header h2 { font-size: 24px; }
+      .results-card-buttons { flex-direction: column; }
+      .results-card-buttons .btn { width: 100%; }
     }
   </style>
 </head>
@@ -724,17 +577,17 @@
   <div class="hero">
     <div class="hero-badge">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" x2="12" y1="19" y2="22"/></svg>
-      AI-Powered Career Discovery
+      AI-Powered Landing Pages
     </div>
-    <h1>Discover your <span>Job Move</span></h1>
-    <p>A quick, confidential voice conversation with our AI career analyst reveals what's really driving your next move.</p>
+    <h1>Describe it. <span>We'll build it.</span></h1>
+    <p>Have a quick voice conversation and we'll generate a custom landing page for you in seconds.</p>
   </div>
 
   <!-- Option A: Web Call -->
   <div class="card" id="web-card">
     <span class="option-label">Talk Now</span>
-    <h2>Start a Conversation</h2>
-    <p class="subtitle">Enter your email, then talk through your browser's microphone. Takes about 5-7 minutes.</p>
+    <h2>Start a Discovery Call</h2>
+    <p class="subtitle">Tell our AI what you need and we'll build you a landing page. Takes about 2-3 minutes.</p>
 
     <div class="input-group">
       <input type="email" id="email-input" placeholder="you@example.com" autocomplete="email" />
@@ -759,9 +612,12 @@
     </div>
 
     <div class="results-area" id="results-area">
-      <h3 id="results-title">Analyzing your conversation...</h3>
-      <p id="results-description">This usually takes about 30 seconds. Hang tight.</p>
-      <a class="btn btn-success" id="results-btn" style="display:none;" target="_blank">View Your Career Profile</a>
+      <h3 id="results-title">Generating your landing page...</h3>
+      <p id="results-description">This usually takes about 30-60 seconds.</p>
+      <div class="progress-wrap">
+        <div class="progress-bar" id="progress-bar"></div>
+      </div>
+      <div class="progress-pct" id="progress-pct">0%</div>
     </div>
   </div>
 
@@ -783,25 +639,25 @@
   <!-- Inline Results Section -->
   <div id="results-inline">
     <div class="results-header">
-      <h2>Your Career Discovery Profile</h2>
-      <p>Based on your conversation with our AI career analyst</p>
+      <h2>Your Landing Page is Ready!</h2>
+      <p>Preview it or download the HTML file</p>
     </div>
-    <div id="quest-grid" class="quest-grid"></div>
-    <div id="factors-section" class="factors-section"></div>
-    <div id="narrative-section" class="narrative-section" style="display:none;">
-      <h3>Your Career Narrative</h3>
-      <p id="narrative-text"></p>
-    </div>
-    <div class="results-actions">
-      <button class="btn btn-primary" onclick="downloadResults()">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
-        Save as PDF
-      </button>
+    <div class="results-card">
+      <div class="results-card-buttons">
+        <a class="btn btn-primary" id="preview-btn" href="#" target="_blank">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" x2="21" y1="14" y2="3"/></svg>
+          Preview in New Tab
+        </a>
+        <a class="btn btn-success" id="download-btn" href="#" download="landing-page.html">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
+          Download HTML
+        </a>
+      </div>
     </div>
   </div>
 
   <div class="footer">
-    Powered by <a href="#">Job Moves</a>
+    Powered by <a href="#">ClawVoice</a>
   </div>
 
 </div>
@@ -819,9 +675,10 @@
   const resultsArea   = document.getElementById('results-area');
   const resultsTitle  = document.getElementById('results-title');
   const resultsDesc   = document.getElementById('results-description');
-  const resultsBtn    = document.getElementById('results-btn');
   const errorMsg      = document.getElementById('error-msg');
   const phoneDisplay  = document.getElementById('phone-number');
+  const progressBar   = document.getElementById('progress-bar');
+  const progressPct   = document.getElementById('progress-pct');
 
   // Transcript panel refs
   const transcriptPanel     = document.getElementById('transcript-panel');
@@ -829,59 +686,41 @@
   const transcriptIndicator = document.getElementById('transcript-indicator');
 
   // Results inline refs
-  const resultsInline    = document.getElementById('results-inline');
-  const questGrid        = document.getElementById('quest-grid');
-  const factorsSection   = document.getElementById('factors-section');
-  const narrativeSection = document.getElementById('narrative-section');
-  const narrativeText    = document.getElementById('narrative-text');
+  const resultsInline = document.getElementById('results-inline');
+  const previewBtn    = document.getElementById('preview-btn');
+  const downloadBtn   = document.getElementById('download-btn');
 
   let vapiInstance = null;
   let config = null;
   let pollTimer = null;
   let collectedTranscript = [];
   let callEnded = false;
+  let progressTimer = null;
+  let progressValue = 0;
 
-  // --- Quest data (mirrors quest-descriptions.js) ---
-  const QUEST_DATA = {
-    get_out: {
-      key: 'get_out',
-      name: 'Get Out',
-      tagline: "You're looking for a hard reset.",
-      description: "You're in a situation that's no longer working, and you know it. You're ready to make a bold move — even if it means starting over somewhere completely new.",
-      color: '#E74C3C'
-    },
-    regain_control: {
-      key: 'regain_control',
-      name: 'Regain Control',
-      tagline: "You want more freedom over your time and energy.",
-      description: "Work has been consuming too much of your life, and you're looking for a better balance. You're willing to trade prestige or pay for sustainability.",
-      color: '#3498DB'
-    },
-    regain_alignment: {
-      key: 'regain_alignment',
-      name: 'Regain Alignment',
-      tagline: "You want your skills and experience to be truly valued.",
-      description: "You have a lot to offer, but your current role doesn't let you show it. You're looking for a place where your expertise is trusted and recognized.",
-      color: '#2ECC71'
-    },
-    take_the_next_step: {
-      key: 'take_the_next_step',
-      name: 'Take the Next Step',
-      tagline: "You're ready for growth and new challenges.",
-      description: "You've hit a milestone and you're ready for what's next. You're not running from something bad; you're running toward something bigger.",
-      color: '#F39C12'
-    }
-  };
+  function startProgress() {
+    progressValue = 0;
+    progressBar.style.width = '0%';
+    progressPct.textContent = '0%';
+    // Fill to ~90% over 60 seconds, then slow crawl — never hits 100 until done
+    progressTimer = setInterval(function() {
+      if (progressValue < 90) {
+        progressValue += 1.5;  // ~90% in 60s at 1 tick/sec
+      } else if (progressValue < 98) {
+        progressValue += 0.1;  // slow crawl after 90%
+      }
+      var pct = Math.min(Math.round(progressValue), 99);
+      progressBar.style.width = pct + '%';
+      progressPct.textContent = pct + '%';
+    }, 1000);
+  }
 
-  const QUEST_ORDER = ['get_out', 'regain_control', 'regain_alignment', 'take_the_next_step'];
-
-  // Map display names back to keys for primary_quest matching
-  const QUEST_NAME_TO_KEY = {
-    'Get Out': 'get_out',
-    'Regain Control': 'regain_control',
-    'Regain Alignment': 'regain_alignment',
-    'Take the Next Step': 'take_the_next_step'
-  };
+  function finishProgress() {
+    clearInterval(progressTimer);
+    progressValue = 100;
+    progressBar.style.width = '100%';
+    progressPct.textContent = '100%';
+  }
 
   // --- Load config ---
   async function loadConfig() {
@@ -953,7 +792,7 @@
       return;
     }
 
-    // Fetch the full assistant config from our server (includes the Job Moves prompt)
+    // Fetch the full assistant config from our server (includes the ClawVoice prompt)
     setStatus('connecting', 'Loading assistant...');
 
     let assistantConfig;
@@ -1005,7 +844,7 @@
 
     var roleLabel = document.createElement('div');
     roleLabel.className = 'transcript-role' + (role === 'user' ? ' user' : '');
-    roleLabel.textContent = role === 'user' ? 'You' : 'Job Moves AI';
+    roleLabel.textContent = role === 'user' ? 'You' : 'ClawVoice AI';
 
     var bubble = document.createElement('div');
     bubble.className = 'transcript-bubble ' + role;
@@ -1060,11 +899,11 @@
       // Stop transcript indicator (grey, no animation)
       transcriptIndicator.className = 'transcript-indicator stopped';
 
-      // Show the results area (analyzing message)
+      // Show the results area with progress bar
       resultsArea.style.display = 'block';
-      resultsTitle.textContent = 'Analyzing your conversation...';
-      resultsDesc.textContent = 'This usually takes about 30 seconds. Hang tight.';
-      resultsBtn.style.display = 'none';
+      resultsTitle.textContent = 'Generating your landing page...';
+      resultsDesc.textContent = 'This usually takes about 30-60 seconds.';
+      startProgress();
 
       // Submit transcript to our local server (bypasses webhook)
       var email = emailInput.value.trim().toLowerCase();
@@ -1109,24 +948,21 @@
 
         if (data.ready) {
           clearInterval(pollTimer);
-          setStatus('done', 'Analysis complete!');
-          resultsTitle.textContent = 'Analysis Complete!';
-          resultsDesc.textContent = 'Your career discovery profile is ready below.';
-          resultsBtn.style.display = 'none';
+          finishProgress();
+          setStatus('done', 'Landing page ready!');
+          resultsTitle.textContent = 'Your Landing Page is Ready!';
+          resultsDesc.textContent = 'Preview it in a new tab or download the HTML file.';
 
-          // Fetch full classification and render inline
-          try {
-            const classRes = await fetch('/classification/' + encodeURIComponent(email));
-            const classData = await classRes.json();
-            if (classData.classification) {
-              renderInlineResults(classData.classification);
-            } else {
-              showFallbackLink(email);
-            }
-          } catch (e) {
-            console.error('Failed to fetch classification:', e);
-            showFallbackLink(email);
-          }
+          // Set up preview and download links
+          var encodedEmail = encodeURIComponent(email);
+          previewBtn.href = '/api/results/' + encodedEmail;
+          downloadBtn.href = '/api/download/' + encodedEmail;
+          resultsInline.style.display = 'block';
+
+          // Smooth scroll to results
+          setTimeout(function() {
+            resultsInline.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }, 100);
         } else if (attempts >= maxAttempts) {
           clearInterval(pollTimer);
           setStatus('done', 'Processing is taking longer than expected');
@@ -1137,125 +973,6 @@
         console.error('Poll error:', e);
       }
     }, 2000);
-  }
-
-  // --- Fallback: show link to results page ---
-  function showFallbackLink(email) {
-    resultsBtn.href = '/api/results/' + encodeURIComponent(email);
-    resultsBtn.textContent = 'View Your Career Profile';
-    resultsBtn.style.display = 'inline-flex';
-  }
-
-  // --- Render inline results ---
-  function renderInlineResults(classification) {
-    // Widen the container
-    document.querySelector('.container').classList.add('results-expanded');
-
-    // Build quest columns
-    questGrid.innerHTML = '';
-    var primaryKey = QUEST_NAME_TO_KEY[classification.primary_quest] || '';
-
-    QUEST_ORDER.forEach(function(key) {
-      var quest = QUEST_DATA[key];
-      var score = classification.quest_scores && classification.quest_scores[key] !== undefined
-        ? classification.quest_scores[key]
-        : 0;
-      var isPrimary = key === primaryKey;
-      var pct = Math.round(score);
-
-      var col = document.createElement('div');
-      col.className = 'quest-column' + (isPrimary ? ' primary' : '');
-
-      var colorBar = document.createElement('div');
-      colorBar.className = 'quest-color-bar';
-      colorBar.style.background = quest.color;
-
-      var body = document.createElement('div');
-      body.className = 'quest-column-body';
-
-      var html = '';
-      if (isPrimary) {
-        html += '<span class="quest-primary-badge">Primary Quest</span>';
-      }
-      html += '<h3>' + quest.name + '</h3>';
-      html += '<div class="quest-score" style="color:' + (isPrimary ? 'white' : quest.color) + '">' + pct + '%</div>';
-      html += '<div class="quest-tagline">' + quest.tagline + '</div>';
-      html += '<div class="quest-description">' + quest.description + '</div>';
-      body.innerHTML = html;
-
-      col.appendChild(colorBar);
-      col.appendChild(body);
-      questGrid.appendChild(col);
-    });
-
-    // Build factors
-    factorsSection.innerHTML = '';
-    if (classification.push_factors && classification.push_factors.length > 0) {
-      factorsSection.appendChild(buildFactorGroup('Push Factors', '&#x1F4A5;', classification.push_factors));
-    }
-    if (classification.pull_factors && classification.pull_factors.length > 0) {
-      factorsSection.appendChild(buildFactorGroup('Pull Factors', '&#x1F9F2;', classification.pull_factors));
-    }
-
-    // Build narrative
-    if (classification.narrative_summary) {
-      narrativeText.textContent = classification.narrative_summary;
-      narrativeSection.style.display = 'block';
-    }
-
-    // Show results section
-    resultsInline.style.display = 'block';
-
-    // Smooth scroll to results
-    setTimeout(function() {
-      resultsInline.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }, 100);
-  }
-
-  // --- Build a factor group card ---
-  function buildFactorGroup(title, iconHtml, factors) {
-    var group = document.createElement('div');
-    group.className = 'factor-group';
-
-    var h3 = document.createElement('h3');
-    h3.innerHTML = '<span class="factor-icon">' + iconHtml + '</span> ' + title;
-    group.appendChild(h3);
-
-    factors.forEach(function(factor) {
-      var item = document.createElement('div');
-      item.className = 'factor-item';
-
-      // Intensity dots: 1.0 = ●●●, 0.67 = ●●○, 0.33 = ●○○, 0 = ○○○
-      var filled = Math.round((factor.intensity || 0) * 3);
-      var dots = '';
-      for (var i = 0; i < 3; i++) {
-        dots += i < filled ? '●' : '○';
-      }
-
-      var headerDiv = document.createElement('div');
-      headerDiv.className = 'factor-item-header';
-      headerDiv.innerHTML = '<span class="factor-name">' + escapeHtml(factor.name) + '</span>' +
-        '<span class="factor-dots">' + dots + '</span>';
-      item.appendChild(headerDiv);
-
-      if (factor.quest) {
-        var tag = document.createElement('span');
-        tag.className = 'factor-quest-tag';
-        tag.textContent = factor.quest;
-        item.appendChild(tag);
-      }
-
-      if (factor.quote) {
-        var quote = document.createElement('div');
-        quote.className = 'factor-quote';
-        quote.textContent = '"' + factor.quote + '"';
-        item.appendChild(quote);
-      }
-
-      group.appendChild(item);
-    });
-
-    return group;
   }
 
   // --- Helpers ---
@@ -1269,20 +986,9 @@
     errorMsg.style.display = 'block';
   }
 
-  function escapeHtml(str) {
-    var div = document.createElement('div');
-    div.textContent = str;
-    return div.innerHTML;
-  }
-
   // --- Init ---
   loadConfig();
 })();
-
-// --- Download / Print ---
-function downloadResults() {
-  window.print();
-}
 </script>
 
 </body>

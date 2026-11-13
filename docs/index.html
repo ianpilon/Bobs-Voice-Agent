@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Intent Discovery AI — Uncover What's Really Driving You</title>
-  <meta name="description" content="Intent Discovery AI is a voice agent that helps you surface the subconscious needs and desires behind what you think you want. Call now to try it.">
+  <title>ClawVoice — Discover What You Actually Need Built</title>
+  <meta name="description" content="ClawVoice is a voice agent that helps you discover what your front-end project actually needs before you write a single line of code. Call now to try it.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -16,21 +16,19 @@
     }
 
     :root {
-      /* Warm tinted palette — OKLCH */
-      --surface-0: oklch(97.5% 0.008 65);
-      --surface-1: oklch(94% 0.01 65);
-      --surface-2: oklch(90% 0.012 65);
-      --text-strong: oklch(18% 0.015 65);
-      --text-body: oklch(32% 0.012 65);
-      --text-secondary: oklch(48% 0.01 65);
-      --text-muted: oklch(60% 0.008 65);
-      --accent: oklch(48% 0.16 18);
-      --accent-light: oklch(55% 0.14 18);
-      --accent-subtle: oklch(92% 0.04 18);
-      --border: oklch(88% 0.01 65);
-      --border-strong: oklch(78% 0.012 65);
+      --surface-0: oklch(97.5% 0.008 280);
+      --surface-1: oklch(94% 0.01 280);
+      --surface-2: oklch(90% 0.012 280);
+      --text-strong: oklch(18% 0.015 280);
+      --text-body: oklch(32% 0.012 280);
+      --text-secondary: oklch(48% 0.01 280);
+      --text-muted: oklch(60% 0.008 280);
+      --accent: oklch(48% 0.2 280);
+      --accent-light: oklch(55% 0.18 280);
+      --accent-subtle: oklch(92% 0.04 280);
+      --border: oklch(88% 0.01 280);
+      --border-strong: oklch(78% 0.012 280);
 
-      /* Type scale — perfect fourth (1.333) */
       --text-xs: clamp(0.75rem, 0.7rem + 0.15vw, 0.8rem);
       --text-sm: clamp(0.85rem, 0.8rem + 0.2vw, 0.9rem);
       --text-base: clamp(1rem, 0.95rem + 0.2vw, 1.05rem);
@@ -39,7 +37,6 @@
       --text-2xl: clamp(1.8rem, 1.3rem + 1.4vw, 2.6rem);
       --text-3xl: clamp(2.4rem, 1.6rem + 2.2vw, 3.6rem);
 
-      /* Spacing — 4pt base */
       --sp-1: 4px;
       --sp-2: 8px;
       --sp-3: 12px;
@@ -53,7 +50,6 @@
       --sp-24: 96px;
       --sp-32: 128px;
 
-      /* Motion */
       --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
       --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
     }
@@ -78,7 +74,6 @@
       font-kerning: normal;
     }
 
-    /* ─── Layout ─── */
     .wrap {
       max-width: 1080px;
       margin: 0 auto;
@@ -89,13 +84,12 @@
       .wrap { padding: 0 var(--sp-12); }
     }
 
-    /* ─── Nav ─── */
     nav {
       padding: var(--sp-4) 0;
       position: sticky;
       top: 0;
       z-index: 50;
-      background: oklch(97.5% 0.008 65 / 0.88);
+      background: oklch(97.5% 0.008 280 / 0.88);
       backdrop-filter: blur(16px);
     }
 
@@ -129,7 +123,6 @@
       color: var(--surface-0);
     }
 
-    /* ─── Hero ─── */
     .hero {
       padding: var(--sp-24) 0 var(--sp-20);
     }
@@ -214,7 +207,6 @@
       margin-bottom: var(--sp-2);
     }
 
-    /* ─── How it works ─── */
     .process {
       padding: var(--sp-20) 0;
       background: var(--surface-1);
@@ -270,7 +262,6 @@
       line-height: 1.7;
     }
 
-    /* ─── Framework ─── */
     .framework {
       padding: var(--sp-20) 0;
     }
@@ -357,7 +348,6 @@
       }
     }
 
-    /* ─── CTA ─── */
     .cta {
       padding: var(--sp-20) 0 var(--sp-24);
       border-top: 1px solid var(--border);
@@ -407,7 +397,6 @@
       flex-shrink: 0;
     }
 
-    /* ─── Footer ─── */
     footer {
       padding: var(--sp-8) 0;
       border-top: 1px solid var(--border);
@@ -436,7 +425,6 @@
       color: var(--accent);
     }
 
-    /* ─── Entrance animations ─── */
     .reveal {
       opacity: 0;
       transform: translateY(16px);
@@ -461,7 +449,7 @@
 
   <nav>
     <div class="wrap">
-      <div class="wordmark">Intent Discovery AI</div>
+      <div class="wordmark">ClawVoice</div>
       <a href="tel:+19598810307" class="nav-link">Call Now</a>
     </div>
   </nav>
@@ -469,9 +457,9 @@
   <section class="hero">
     <div class="wrap">
       <div class="hero-inner reveal">
-        <p class="hero-kicker">Voice-powered discovery</p>
-        <h1>Uncover what's<br><em>really</em> driving you</h1>
-        <p class="hero-lead">A voice agent that moves past what you think you want to surface the subconscious needs hiding underneath. One phone call is all it takes.</p>
+        <p class="hero-kicker">Voice-powered project discovery</p>
+        <h1>Discover what you<br><em>actually</em> need built</h1>
+        <p class="hero-lead">A voice agent that moves past what you think you want to surface the real project needs hiding underneath. One phone call is all it takes.</p>
         <a href="tel:+19598810307" class="hero-cta">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
           +1 (959) 881-0307
@@ -490,11 +478,11 @@
       <div class="steps">
         <div class="step reveal">
           <h3>Call</h3>
-          <p>Dial the number. The AI greets you and asks one quick question to understand what you need.</p>
+          <p>Dial the number. The AI greets you and asks one quick question to understand your project situation.</p>
         </div>
         <div class="step reveal">
           <h3>Discover</h3>
-          <p>Have a natural conversation. The AI guides you through a proven 8-tier framework, at your pace, across multiple calls if needed.</p>
+          <p>Have a natural conversation. The AI guides you through a proven 8-tier discovery framework, at your pace, across multiple calls if needed.</p>
         </div>
       </div>
     </div>
@@ -506,13 +494,13 @@
         <p class="section-kicker">The method</p>
         <h2>8-Tier Discovery Framework</h2>
       </div>
-      <p class="framework-intro reveal">What you say you want is rarely what you actually need. This framework moves from surface-level desires to the subconscious drivers underneath, one conversation at a time.</p>
+      <p class="framework-intro reveal">What you say you want built is rarely what you actually need. This framework moves from surface-level feature requests to the real project drivers underneath, one conversation at a time.</p>
       <div class="tiers">
         <div class="tier reveal">
           <span class="tier-num">1</span>
           <div class="tier-body">
-            <h4>Who &mdash; The People Involved</h4>
-            <p>Map who's involved, who's affected, and whose influence shapes your thinking</p>
+            <h4>Who &mdash; Stakeholders &amp; Users</h4>
+            <p>Map who's involved, who uses the product, and whose decisions shape the project</p>
           </div>
           <span class="tier-tag core">Core</span>
         </div>
@@ -520,15 +508,15 @@
           <span class="tier-num">2</span>
           <div class="tier-body">
             <h4>When &mdash; Pressure &amp; Timing</h4>
-            <p>Understand urgency, triggers, and what changed</p>
+            <p>Understand urgency, deadlines, and what triggered this project now</p>
           </div>
           <span class="tier-tag core">Core</span>
         </div>
         <div class="tier reveal">
           <span class="tier-num">3</span>
           <div class="tier-body">
-            <h4>What &mdash; Stated Desires</h4>
-            <p>Capture what you say you want, as a starting point, not the answer</p>
+            <h4>What &mdash; Stated Requirements</h4>
+            <p>Capture what you say you need built, as a starting point, not the final answer</p>
           </div>
           <span class="tier-tag core">Core</span>
         </div>
@@ -536,7 +524,7 @@
           <span class="tier-num">4</span>
           <div class="tier-body">
             <h4>Pain &mdash; Failure &amp; Friction</h4>
-            <p>Surface needs you can't articulate through stories of what went wrong</p>
+            <p>Surface needs you can't articulate through stories of what's broken or frustrating</p>
           </div>
           <span class="tier-tag core">Core</span>
         </div>
@@ -544,7 +532,7 @@
           <span class="tier-num">5</span>
           <div class="tier-body">
             <h4>Why &mdash; Root Cause</h4>
-            <p>Move from symptoms to what you're really optimizing for</p>
+            <p>Move from symptoms to what you're really optimizing for in this project</p>
           </div>
           <span class="tier-tag core">Core</span>
         </div>
@@ -552,7 +540,7 @@
           <span class="tier-num">6</span>
           <div class="tier-body">
             <h4>How &mdash; Decisions &amp; Constraints</h4>
-            <p>Resources, timing, trade-offs, and the real criteria shaping your choices</p>
+            <p>Budget, timeline, tech stack, and the real criteria shaping your choices</p>
           </div>
           <span class="tier-tag secondary">Valuable</span>
         </div>
@@ -560,7 +548,7 @@
           <span class="tier-num">7</span>
           <div class="tier-body">
             <h4>What Else &mdash; Hidden Needs</h4>
-            <p>Surface needs you haven't mentioned because you don't think they're relevant</p>
+            <p>Surface requirements you haven't mentioned because you don't think they're relevant</p>
           </div>
           <span class="tier-tag secondary">Valuable</span>
         </div>
@@ -568,7 +556,7 @@
           <span class="tier-num">8</span>
           <div class="tier-body">
             <h4>Synthesis &mdash; Validation</h4>
-            <p>Reflect back, let them correct, prioritize together</p>
+            <p>Reflect back, let you correct, prioritize together, and deliver your project brief</p>
           </div>
           <span class="tier-tag synthesis">Always last</span>
         </div>
@@ -579,7 +567,7 @@
   <section class="cta">
     <div class="wrap">
       <div class="cta-inner reveal">
-        <h2>Ready to discover what's<br>really driving you?</h2>
+        <h2>Ready to discover what<br>you actually need built?</h2>
         <p class="cta-sub">One phone call. No signup. No app to install.</p>
         <a href="tel:+19598810307" class="cta-phone">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
@@ -591,13 +579,12 @@
 
   <footer>
     <div class="wrap">
-      <p>Intent Discovery AI</p>
+      <p>ClawVoice</p>
       <p><a href="https://github.com/ianpilon/voice-bot-poc1" target="_blank" rel="noopener">GitHub</a></p>
     </div>
   </footer>
 
   <script>
-    // Intersection Observer for reveal animations
     const reveals = document.querySelectorAll('.reveal');
     if (window.matchMedia('(prefers-reduced-motion: no-preference)').matches) {
       const observer = new IntersectionObserver((entries) => {

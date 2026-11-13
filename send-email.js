@@ -1,5 +1,5 @@
 const nodemailer = require('nodemailer');
-const { getQuestDescription, getQuestNameFromKey } = require('./quest-descriptions');
+const { getProjectDescription, getProjectNameFromKey } = require('./project-descriptions');
 
 let _transporter = null;
 
@@ -28,7 +28,7 @@ function buildScoreBar(score, color) {
   const width = Math.max(score, 2);
   return `
     <div style="display:flex;align-items:center;margin-bottom:8px;">
-      <div style="width:160px;font-size:14px;color:#333;">${getQuestNameFromKey(score.key || '')}</div>
+      <div style="width:160px;font-size:14px;color:#333;">${getProjectNameFromKey(score.key || '')}</div>
       <div style="flex:1;background:#eee;border-radius:4px;height:20px;margin:0 10px;">
         <div style="width:${width}%;background:${color};border-radius:4px;height:20px;"></div>
       </div>
@@ -61,27 +61,27 @@ function buildFactorList(factors, label) {
 }
 
 /**
- * Send the quest classification results to the user via email.
+ * Send the project classification results to the user via email.
  * @param {string} toEmail - Recipient email address
- * @param {Object} classification - The quest classification object
+ * @param {Object} classification - The project classification object
  * @returns {Promise<boolean>} true if sent, false if skipped/failed
  */
 async function sendResultsEmail(toEmail, classification) {
   const transporter = getTransporter();
   if (!transporter) return false;
 
-  const quest = getQuestDescription(classification.primary_quest);
-  if (!quest) {
-    console.error(`❌ Unknown quest: ${classification.primary_quest}`);
+  const project = getProjectDescription(classification.primary_type);
+  if (!project) {
+    console.error(`❌ Unknown project type: ${classification.primary_type}`);
     return false;
   }
 
-  const scores = classification.quest_scores;
+  const scores = classification.project_type_scores;
   const scoreEntries = [
-    { key: 'get_out', label: 'Get Out', score: scores.get_out, color: '#E74C3C' },
-    { key: 'regain_control', label: 'Regain Control', score: scores.regain_control, color: '#3498DB' },
-    { key: 'regain_alignment', label: 'Regain Alignment', score: scores.regain_alignment, color: '#2ECC71' },
-    { key: 'take_the_next_step', label: 'Take the Next Step', score: scores.take_the_next_step, color: '#F39C12' }
+    { key: 'new_build', label: 'New Build', score: scores.new_build, color: '#6C5CE7' },
+    { key: 'redesign', label: 'Redesign', score: scores.redesign, color: '#E17055' },
+    { key: 'fix_and_optimize', label: 'Fix & Optimize', score: scores.fix_and_optimize, color: '#00B894' },
+    { key: 'scale_and_extend', label: 'Scale & Extend', score: scores.scale_and_extend, color: '#0984E3' }
   ].sort((a, b) => b.score - a.score);
 
   const scoreBars = scoreEntries.map(e => `
@@ -93,12 +93,12 @@ async function sendResultsEmail(toEmail, classification) {
       <div style="width:40px;text-align:right;font-weight:bold;color:#333;">${e.score}%</div>
     </div>`).join('');
 
-  const secondaryNote = classification.secondary_quest
-    ? `<p style="color:#666;font-size:14px;">You also show strong signals for <strong>${classification.secondary_quest}</strong> — this is common and means you have multiple motivations at play.</p>`
+  const secondaryNote = classification.secondary_type
+    ? `<p style="color:#666;font-size:14px;">You also show strong signals for <strong>${classification.secondary_type}</strong> — this is common and means your project has multiple dimensions.</p>`
     : '';
 
-  const pushFactors = buildFactorList(classification.push_factors, '🔴 What\'s Pushing You Away');
-  const pullFactors = buildFactorList(classification.pull_factors, '🟢 What\'s Pulling You Forward');
+  const pushFactors = buildFactorList(classification.push_factors, "What's Driving This Project");
+  const pullFactors = buildFactorList(classification.pull_factors, "What You're Looking For");
 
   const html = `
 <!DOCTYPE html>
@@ -107,19 +107,19 @@ async function sendResultsEmail(toEmail, classification) {
 <body style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;max-width:600px;margin:0 auto;padding:20px;color:#333;">
 
   <div style="text-align:center;padding:30px 0;">
-    <h1 style="color:#1a1a2e;margin:0;font-size:28px;">Job Moves</h1>
-    <p style="color:#888;margin:4px 0 0;">Your Career Discovery Profile</p>
+    <h1 style="color:#2D3436;margin:0;font-size:28px;">ClawVoice</h1>
+    <p style="color:#888;margin:4px 0 0;">Your Project Discovery Brief</p>
   </div>
 
-  <div style="background:${quest.color}15;border-left:4px solid ${quest.color};padding:20px;border-radius:0 8px 8px 0;margin:20px 0;">
-    <h2 style="color:${quest.color};margin:0 0 8px;">Your Quest: ${quest.name}</h2>
-    <p style="color:#333;margin:0;font-size:16px;font-weight:500;">${quest.tagline}</p>
-    <p style="color:#555;margin:12px 0 0;line-height:1.6;">${quest.description}</p>
+  <div style="background:${project.color}15;border-left:4px solid ${project.color};padding:20px;border-radius:0 8px 8px 0;margin:20px 0;">
+    <h2 style="color:${project.color};margin:0 0 8px;">Your Project Type: ${project.name}</h2>
+    <p style="color:#333;margin:0;font-size:16px;font-weight:500;">${project.tagline}</p>
+    <p style="color:#555;margin:12px 0 0;line-height:1.6;">${project.description}</p>
   </div>
 
   ${secondaryNote}
 
-  <h3 style="color:#333;margin:24px 0 12px;">Quest Scores</h3>
+  <h3 style="color:#333;margin:24px 0 12px;">Project Type Scores</h3>
   <div style="background:#f9f9f9;padding:16px;border-radius:8px;">
     ${scoreBars}
   </div>
@@ -127,13 +127,13 @@ async function sendResultsEmail(toEmail, classification) {
   ${pushFactors}
   ${pullFactors}
 
-  <div style="background:#f0f4ff;padding:16px;border-radius:8px;margin:24px 0;">
-    <h3 style="color:#1a1a2e;margin:0 0 8px;">Summary</h3>
+  <div style="background:#f0edfd;padding:16px;border-radius:8px;margin:24px 0;">
+    <h3 style="color:#2D3436;margin:0 0 8px;">Summary</h3>
     <p style="color:#555;line-height:1.6;margin:0;">${classification.narrative_summary || ''}</p>
   </div>
 
   <div style="text-align:center;padding:30px 0;color:#aaa;font-size:12px;">
-    <p>This profile was generated by Job Moves based on your conversation.</p>
+    <p>This brief was generated by ClawVoice based on your conversation.</p>
     <p>Questions? Reply to this email.</p>
   </div>
 
@@ -144,7 +144,7 @@ async function sendResultsEmail(toEmail, classification) {
     await transporter.sendMail({
       from: process.env.EMAIL_FROM || process.env.SMTP_USER,
       to: toEmail,
-      subject: `Your Job Moves Career Profile — ${quest.name}`,
+      subject: `Your ClawVoice Project Brief — ${project.name}`,
       html
     });
     console.log(`📧 Results email sent to ${toEmail}`);

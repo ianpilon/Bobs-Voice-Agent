@@ -1,7 +1,7 @@
 {
-  "name": "intent-discovery-ai",
+  "name": "clawvoice-agent",
   "version": "1.0.0",
-  "description": "Vapi voice bot with conversation memory for client intent discovery coaching",
+  "description": "Vapi voice agent for front-end design project discovery",
   "main": "server-vapi-memory.js",
   "scripts": {
     "start": "node server-vapi-memory.js",
